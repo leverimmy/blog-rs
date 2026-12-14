@@ -109,12 +109,19 @@ img { max-width: 100%; height: auto; }
     justify-content: center;
     gap: 12px;
 }
-.sidebar-social a {
+.sidebar-links {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    margin-top: 12px;
+}
+.sidebar-profile a {
     color: #666;
     display: flex;
     align-items: center;
+    gap: 6px;
 }
-.sidebar-social a:hover {
+.sidebar-profile a:hover {
     color: #333;
     text-decoration: none;
 }
