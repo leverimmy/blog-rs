@@ -4,10 +4,12 @@
 //! - `InlineMath` / `DisplayMath` → KaTeX rendering
 //! - `CodeBlock` (fenced) → syntect highlighting or mermaid passthrough
 //! - `Heading` → TOC item collection + `id` attribute injection
+//! - Footnotes → bracketed references and inline bibliography labels
 //! - WeChat public account links → share-card style anchors
 
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 use regex::{Captures, Regex};
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use crate::utils::html_escape;
@@ -49,11 +51,40 @@ pub fn render_markdown(markdown: &str, opts: &RenderOptions) -> RenderResult {
     let parser = Parser::new_ext(markdown, options);
     let mut events: Vec<Event> = parser.collect();
     let mut toc_items: Vec<TocItem> = Vec::new();
+    let mut footnotes = HashMap::new();
+    let mut footnote_number = |name: &str| {
+        let next = footnotes.len() + 1;
+        *footnotes.entry(name.to_owned()).or_insert(next)
+    };
 
     // Process events
     let mut i = 0;
     while i < events.len() {
         match &events[i] {
+            Event::FootnoteReference(name) => {
+                let n = footnote_number(name);
+                let id = html_escape(name);
+                events[i] = Event::InlineHtml(
+                    format!(r##"<sup class="footnote-reference"><a href="#{id}">[{n}]</a></sup>"##)
+                        .into(),
+                );
+            }
+            Event::Start(Tag::FootnoteDefinition(name)) => {
+                let n = footnote_number(name);
+                let id = html_escape(name);
+                let label = format!(r#"<span class="footnote-definition-label">[{n}]</span> "#);
+                let mut start = format!(r#"<div class="footnote-definition" id="{id}">"#);
+                // Keep the number with the first paragraph even without the stylesheet.
+                if matches!(events.get(i + 1), Some(Event::Start(Tag::Paragraph))) {
+                    events[i + 1] = Event::Html(format!("<p>{label}").into());
+                } else {
+                    start.push_str(&label);
+                }
+                events[i] = Event::Html(start.into());
+            }
+            Event::End(TagEnd::FootnoteDefinition) => {
+                events[i] = Event::Html("</div>\n".into());
+            }
             Event::InlineMath(latex) if opts.enable_math => {
                 let rendered = math::render_inline(latex);
                 events[i] = Event::Html(rendered.into());
@@ -363,4 +394,27 @@ fn collect_plain_text(events: &[Event]) -> String {
     }
 
     text
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn citations_share_numbers_and_start_the_first_paragraph() {
+        let opts = RenderOptions {
+            enable_math: false,
+            enable_toc: false,
+            code_theme: String::new(),
+            wechat_previews: None,
+        };
+        let md = "文献[^b]，再引[^b]，另一篇[^a]。\n\n[^b]: [Title](https://example.org)\n\n[^a]: Author";
+        let html = render_markdown(md, &opts).html;
+        assert_eq!(html.matches(r##"<a href="#b">[1]</a></sup>"##).count(), 2);
+        assert!(html.contains(r##"<a href="#a">[2]</a></sup>"##));
+        assert!(html.contains(r#"<p><span class="footnote-definition-label">[1]</span> <a href="#));
+        assert!(
+            html.contains(r#"<p><span class="footnote-definition-label">[2]</span> Author</p>"#)
+        );
+    }
 }

@@ -246,9 +246,18 @@ img { max-width: 100%; height: auto; }
 
 .prose p { margin-bottom: 1em; }
 
-.prose .footnote-reference { line-height: 0; }
-.prose .footnote-definition { position: relative; padding-left: 2em; }
-.prose .footnote-definition-label { position: absolute; left: 0; }
+.prose .footnote-reference { line-height: 0; white-space: nowrap; }
+.prose .footnote-definition {
+    padding-left: 2.25em;
+    scroll-margin-top: 1em;
+}
+.prose .footnote-definition-label {
+    display: inline-block;
+    width: 2em;
+    margin-left: -2.25em;
+    font-variant-numeric: tabular-nums;
+}
+.prose .footnote-definition > p:last-child { margin-bottom: 0.6em; }
 
 .prose .wechat-card {
     display: flex;
