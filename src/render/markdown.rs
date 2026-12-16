@@ -40,6 +40,7 @@ pub fn render_markdown(markdown: &str, opts: &RenderOptions) -> RenderResult {
     options.insert(Options::ENABLE_TABLES);
     options.insert(Options::ENABLE_STRIKETHROUGH);
     options.insert(Options::ENABLE_TASKLISTS);
+    options.insert(Options::ENABLE_FOOTNOTES);
 
     if opts.enable_math {
         options.insert(Options::ENABLE_MATH);
