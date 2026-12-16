@@ -91,13 +91,13 @@ Turing 在这里提出了一个思路。他认为，成年人的智能和出生�
 
 所以，可以在奖惩之外增加其他信息交流的渠道，比如直接通过语言给机器指令、教给它一些知识，这样就能省去很多不必要的奖惩[^1]。
 
-现在的 Instruction Fine-tuning 和 Few-shot Learning 就有点类似于这个思路。比如 Wei 等人在 2021 年提出的 FLAN，把不同的 NLP 任务写成自然语言指令，再用这些数据对模型进行指令微调（Instruction Tuning）。这样训练过的模型，即使遇到以前没见过的任务，零样本学习的效果也会更好[^8]。而 Brown 等人在 GPT-3 的工作中展示的 Few-shot Learning[^5]，甚至不用再更新模型的参数，只要在上下文里给模型几个例子，它就有可能学会怎么做这个任务。
+现在的 Instruction Fine-tuning 和 Few-shot Learning 就有点类似于这个思路。比如 Wei 等人在 2021 年提出的 FLAN，把不同的 NLP 任务写成自然语言指令，再用这些数据对模型进行指令微调（Instruction Tuning）。这样训练过的模型，即使遇到以前没见过的任务，零样本学习的效果也会更好[^6]。而 Brown 等人在 GPT-3 的工作中展示的 Few-shot Learning[^5]，甚至不用再更新模型的参数，只要在上下文里给模型几个例子，它就有可能学会怎么做这个任务。
 
 ## 5. 深度强化学习
 
 Turing 在讨论如何教育儿童机器时，谈到了“奖励”和“惩罚”。如果机器收到了惩罚信号，就让它以后少做刚才导致惩罚的事。如果收到了奖励信号，就让它以后更有可能重复刚才的行为。他甚至拿一台这样的机器做过实验~~（哦牛逼）~~，还真教会了它一些东西。不过他自己也说，教法太不寻常，这次实验还算不上成功[^1]。
 
-这和强化学习（Reinforcement Learning，RL）就很类似。2015 年，Mnih 等人在 *Nature* 上发表了 *Human-level Control Through Deep Reinforcement Learning*[^6]。借助深度 Q 网络（Deep Q-Network，DQN），智能体直接从游戏画面和得分中学习，就能在多款 Atari 游戏里玩得相当好。
+这和强化学习（Reinforcement Learning，RL）就很类似。2015 年，Mnih 等人在 *Nature* 上发表了 *Human-level Control Through Deep Reinforcement Learning*[^7]。借助深度 Q 网络（Deep Q-Network，DQN），智能体直接从游戏画面和得分中学习，就能在多款 Atari 游戏里玩得相当好。
 
 ## 6. RSI：递归自我改进
 
@@ -107,13 +107,13 @@ Turing 在讨论如何教育儿童机器时，谈到了“奖励”和“惩罚�
 
 Turing 在 1950 年的这篇论文里就已经讨论过类似的事情。他设想机器可以把自己作为研究对象，比如参与编写自己的程序，预测改变自身结构会带来什么后果。机器甚至可以观察自己之前的行为和结果，再去修改自己的程序，让自己更好地完成某个目标[^1]。
 
-在这之后，I. J. Good 于 20 世纪 60 年代提出了一个更加大胆的设想，即“智能爆炸”。如果有一天机器能够设计出一台比自己更聪明的机器，那么这台新的机器或许又能够设计出一台更聪明的机器[^9]。这也是现在讨论递归自我改进（Recursive Self-Improvement，RSI）时经常提到的一个思想。我理解的 RSI，关键其实在于“递归”两个字。机器不只是能够改进自己，而且经过一次改进之后，它改进自己的能力也变强了。这样反复做下去，机器就有可能通过不断地“左脚踩右脚”，很快地提升自己的能力。
+在这之后，I. J. Good 于 20 世纪 60 年代提出了一个更加大胆的设想，即“智能爆炸”。如果有一天机器能够设计出一台比自己更聪明的机器，那么这台新的机器或许又能够设计出一台更聪明的机器[^8]。这也是现在讨论递归自我改进（Recursive Self-Improvement，RSI）时经常提到的一个思想。我理解的 RSI，关键其实在于“递归”两个字。机器不只是能够改进自己，而且经过一次改进之后，它改进自己的能力也变强了。这样反复做下去，机器就有可能通过不断地“左脚踩右脚”，很快地提升自己的能力。
 
-现在已经有一些工作在尝试让 AI 改进自己的程序了。Zelikman 等人提出的 Self-Taught Optimizer（STOP）[^10] 就是一个比较直接的例子。既然这个工作中的优化器能够利用大语言模型来优化程序，而优化器本身也是一段程序，那为什么不能让它试试优化自己的代码呢？实验中，这样改进后的优化器确实能够在多个下游任务中产生更好的程序。
+现在已经有一些工作在尝试让 AI 改进自己的程序了。Zelikman 等人提出的 Self-Taught Optimizer（STOP）[^9] 就是一个比较直接的例子。既然这个工作中的优化器能够利用大语言模型来优化程序，而优化器本身也是一段程序，那为什么不能让它试试优化自己的代码呢？实验中，这样改进后的优化器确实能够在多个下游任务中产生更好的程序。
 
-Zhang 等人在 2025 年做的 Darwin Gödel Machine（DGM）[^11] 则是让编程智能体自己去修改自己的代码。比如，智能体可以改一改自己的代码编辑工具或者上下文管理方式，再去做一些实际的编程任务，看看这样改了之后效果怎么样，有效的改动就保留下来。经过多轮这样的改进，它在 SWE-bench 上的表现从 20.0% 提升到了 50.0%。
+Zhang 等人在 2025 年做的 Darwin Gödel Machine（DGM）[^10] 则是让编程智能体自己去修改自己的代码。比如，智能体可以改一改自己的代码编辑工具或者上下文管理方式，再去做一些实际的编程任务，看看这样改了之后效果怎么样，有效的改动就保留下来。经过多轮这样的改进，它在 SWE-bench 上的表现从 20.0% 提升到了 50.0%。
 
-还有 DeepMind 在 2025 年提出的 AlphaEvolve[^12]，它用大语言模型来生成算法，再通过自动化评价一轮轮地筛选、改进这些算法。我比较感兴趣的是，其中有些优化方案最后又用到了 Gemini 自身的训练过程中。
+还有 DeepMind 在 2025 年提出的 AlphaEvolve[^11]，它用大语言模型来生成算法，再通过自动化评价一轮轮地筛选、改进这些算法。我比较感兴趣的是，其中有些优化方案最后又用到了 Gemini 自身的训练过程中。
 
 虽然离真正的 RSI 可能还有很长一段距离，但如果能让 AI 比较独立地做完这样一轮实验，再根据实验结果决定下一步怎么做，我觉得就已经很有意思了。
 
@@ -127,16 +127,14 @@ Zhang 等人在 2025 年做的 Darwin Gödel Machine（DGM）[^11] 则是让编�
 
 [^5]: Brown, T. B., et al. [Language Models Are Few-Shot Learners](https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html). *NeurIPS*, 2020, 33: 1877–1901.
 
-[^6]: Mnih, V., et al. [Human-level Control Through Deep Reinforcement Learning](https://doi.org/10.1038/nature14236). *Nature*, 2015, 518: 529–533.
+[^6]: Wei, J., et al. [Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652). *ICLR*, 2022. arXiv:2109.01652.
 
-[^7]: Ouyang, L., et al. [Training Language Models to Follow Instructions with Human Feedback](https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract.html). *NeurIPS*, 2022, 35: 27730–27744.
+[^7]: Mnih, V., et al. [Human-level Control Through Deep Reinforcement Learning](https://doi.org/10.1038/nature14236). *Nature*, 2015, 518: 529–533.
 
-[^8]: Wei, J., et al. [Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652). *ICLR*, 2022. arXiv:2109.01652.
+[^8]: Good, I. J. [Speculations Concerning the First Ultraintelligent Machine](https://www.sciencedirect.com/science/article/pii/S0065245808604180). *Advances in Computers*, 1965, 6: 31–88.
 
-[^9]: Good, I. J. [Speculations Concerning the First Ultraintelligent Machine](https://www.sciencedirect.com/science/article/pii/S0065245808604180). *Advances in Computers*, 1965, 6: 31–88.
+[^9]: Zelikman, E., et al. [Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation](https://arxiv.org/abs/2310.02304). *COLM*, 2024.
 
-[^10]: Zelikman, E., et al. [Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation](https://arxiv.org/abs/2310.02304). *COLM*, 2024.
+[^10]: Zhang, J., et al. [Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954). arXiv:2505.22954, 2025.
 
-[^11]: Zhang, J., et al. [Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954). arXiv:2505.22954, 2025.
-
-[^12]: AlphaEvolve Team. [AlphaEvolve: A Gemini-powered Coding Agent for Designing Advanced Algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). Google DeepMind, 2025.
+[^11]: AlphaEvolve Team. [AlphaEvolve: A Gemini-powered Coding Agent for Designing Advanced Algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). Google DeepMind, 2025.
