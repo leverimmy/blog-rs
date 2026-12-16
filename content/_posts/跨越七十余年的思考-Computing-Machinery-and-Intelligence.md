@@ -117,6 +117,8 @@ Zhang 等人在 2025 年做的 Darwin Gödel Machine（DGM）[^10] 则是让编�
 
 虽然离真正的 RSI 可能还有很长一段距离，但如果能让 AI 比较独立地做完这样一轮实验，再根据实验结果决定下一步怎么做，我觉得就已经很有意思了。
 
+## 参考文献
+
 [^1]: Turing, A. M. [Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433). *Mind*, 1950, 59(236): 433–460.
 
 [^2]: Jones, C. R., & Bergen, B. K. [Large Language Models Pass a Standard Three-Party Turing Test](https://www.pnas.org/doi/10.1073/pnas.2524472123). *Proceedings of the National Academy of Sciences*, 2026, 123(21): e2524472123.
