@@ -246,6 +246,10 @@ img { max-width: 100%; height: auto; }
 
 .prose p { margin-bottom: 1em; }
 
+.prose .footnote-reference { line-height: 0; }
+.prose .footnote-definition { position: relative; padding-left: 2em; }
+.prose .footnote-definition-label { position: absolute; left: 0; }
+
 .prose .wechat-card {
     display: flex;
     align-items: stretch;
